@@ -22,6 +22,12 @@ const PUSH_FORCE = 2.4;
 const SPRING = 0.02;
 const DAMPING = 0.88;
 
+// A narrow light pass gives the monogram some depth without changing its shape.
+const SWEEP_DURATION = 6200;
+const SWEEP_WIDTH = 115;
+const RIPPLE_SPEED = 0.55;
+const RIPPLE_LIFE = 850;
+
 // A pointer that hasn't moved for this long is treated as absent, which hands
 // the field over to the ambient attractor.
 const IDLE_AFTER = 2500;
@@ -68,6 +74,7 @@ export default function MonogramField({
     let points = [];
     let buckets = [];
     let frame = null;
+    let ripples = [];
 
     const readColor = () =>
       color ||
@@ -182,7 +189,7 @@ export default function MonogramField({
       sample();
     }
 
-    function paint() {
+    function paint(time = 0) {
       ctx.clearRect(0, 0, width, height);
       for (let b = 0; b < BUCKETS; b += 1) {
         const list = buckets[b];
@@ -192,6 +199,24 @@ export default function MonogramField({
         const half = DOT_SIZE / 2;
         for (let i = 0; i < list.length; i += 1) {
           ctx.rect(list[i].x - half, list[i].y - half, DOT_SIZE, DOT_SIZE);
+        }
+        ctx.fill();
+      }
+
+      // One soft diagonal glint travels across the settled dots. Draw it as a
+      // single path so the frame still needs only a handful of canvas fills.
+      if (!reduceMotion) {
+        const progress = (time % SWEEP_DURATION) / SWEEP_DURATION;
+        const sweepX = -SWEEP_WIDTH + progress * (width + SWEEP_WIDTH * 2);
+        const half = DOT_SIZE * 0.72;
+        ctx.fillStyle = `rgba(${rgb}, 0.42)`;
+        ctx.beginPath();
+        for (let i = 0; i < points.length; i += 1) {
+          const p = points[i];
+          const distance = Math.abs(p.x - (sweepX + (p.y - height / 2) * 0.18));
+          if (distance < SWEEP_WIDTH * 0.36) {
+            ctx.rect(p.x - half, p.y - half, half * 2, half * 2);
+          }
         }
         ctx.fill();
       }
@@ -212,6 +237,8 @@ export default function MonogramField({
 
       const radius2 = PUSH_RADIUS * PUSH_RADIUS;
 
+      ripples = ripples.filter((ripple) => time - ripple.start < RIPPLE_LIFE);
+
       for (let i = 0; i < points.length; i += 1) {
         const p = points[i];
 
@@ -229,13 +256,28 @@ export default function MonogramField({
           p.vy += (dy / d) * force;
         }
 
+        // A click sends a short wave through the same particles; the spring
+        // brings every dot straight back to its original letter position.
+        for (let j = 0; j < ripples.length; j += 1) {
+          const ripple = ripples[j];
+          const rx = p.x - ripple.x;
+          const ry = p.y - ripple.y;
+          const distance = Math.hypot(rx, ry);
+          const ring = (time - ripple.start) * RIPPLE_SPEED;
+          const falloff = Math.max(0, 1 - Math.abs(distance - ring) / 42);
+          if (distance > 1 && falloff) {
+            p.vx += (rx / distance) * falloff * 0.68;
+            p.vy += (ry / distance) * falloff * 0.68;
+          }
+        }
+
         p.vx *= DAMPING;
         p.vy *= DAMPING;
         p.x += p.vx;
         p.y += p.vy;
       }
 
-      paint();
+      paint(time);
       frame = requestAnimationFrame(step);
     }
 
@@ -256,6 +298,19 @@ export default function MonogramField({
       pointer.y = event.clientY - rect.top;
       pointer.idle = false;
       pointer.last = performance.now();
+    };
+
+    const onPointerDown = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      if (
+        event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom
+      ) return;
+      ripples.push({
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+        start: performance.now(),
+      });
     };
 
     fit();
@@ -293,6 +348,7 @@ export default function MonogramField({
     }
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
 
     const resizeObserver = new ResizeObserver(fit);
     resizeObserver.observe(canvas);
@@ -311,6 +367,7 @@ export default function MonogramField({
       resizeObserver.disconnect();
       visibility.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
     };
   }, [text, color]);
 

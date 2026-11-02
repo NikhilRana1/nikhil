@@ -37,7 +37,7 @@ export default function ProjectCard({ project, index, total, onOpen }) {
           {project.title}
         </h3>
 
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted sm:line-clamp-none">
+        <p className="text-sm leading-relaxed text-muted">
           {project.description}
         </p>
 

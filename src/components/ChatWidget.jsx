@@ -190,7 +190,7 @@ export default function ChatWidget() {
         whileTap={{ scale: 0.94 }}
         aria-label={isOpen ? "Close chat" : "Chat about Nikhil"}
         aria-expanded={isOpen}
-        className={`fixed bottom-5 right-5 z-[90] h-14 w-14 items-center justify-center rounded-full bg-accent text-surface shadow-xl shadow-accent/30 transition-colors hover:bg-accent-strong sm:bottom-6 sm:right-6 sm:flex ${
+        className={`fixed bottom-2 right-2 z-[90] h-12 w-12 items-center justify-center rounded-full bg-accent text-surface shadow-xl shadow-accent/30 transition-colors hover:bg-accent-strong sm:bottom-6 sm:right-6 sm:h-14 sm:w-14 sm:flex ${
           // The panel is a full-screen sheet on mobile, so this button would
           // float on top of its composer there — the panel's own header
           // close button takes over instead. On sm+ the panel leaves room
@@ -222,7 +222,7 @@ export default function ChatWidget() {
             role="dialog"
             aria-modal="true"
             aria-label="Chat with the portfolio assistant"
-            className="fixed inset-0 z-[89] flex flex-col bg-surface sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[560px] sm:w-[380px] sm:rounded-2xl sm:border sm:border-line sm:shadow-2xl sm:shadow-graphite/20"
+            className="fixed inset-x-0 top-0 z-[89] flex h-dvh min-h-0 flex-col bg-surface sm:inset-x-auto sm:top-auto sm:bottom-24 sm:right-6 sm:h-[min(560px,calc(100dvh-7rem))] sm:w-[380px] sm:rounded-2xl sm:border sm:border-line sm:shadow-2xl sm:shadow-graphite/20"
           >
             {/* Header */}
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
@@ -256,7 +256,7 @@ export default function ChatWidget() {
             <div
               ref={listRef}
               data-lenis-prevent
-              className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+              className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"
             >
               {messages.map((message, i) => (
                 <div
@@ -301,7 +301,7 @@ export default function ChatWidget() {
                   rows={1}
                   maxLength={MAX_MESSAGE_LENGTH}
                   placeholder="Ask about a project, skill, or role..."
-                  className="max-h-[120px] flex-1 resize-none bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+                  className="max-h-[120px] min-w-0 flex-1 resize-none bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
                 />
                 <button
                   type="button"

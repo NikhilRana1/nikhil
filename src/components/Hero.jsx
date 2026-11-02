@@ -5,7 +5,7 @@ import { MagneticButton } from './ScrollAnimations';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ground pt-28 pb-28">
+    <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ground px-0 pb-20 pt-24 sm:pb-28 sm:pt-28">
       {/* pt clears the fixed 80px navbar; pb reserves the strip the "Scroll Down"
           cue sits in, so on short phones the content is pushed apart from both
           rather than sliding under them. */}
@@ -14,7 +14,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-8">
+        <div className="space-y-5 text-center sm:space-y-8">
           
           {/* Greeting Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-tint border border-accent/25 animate-fade-in">
@@ -40,9 +40,10 @@ export default function Hero() {
           </div>
 
           {/* Typing Effect Subtitle */}
-          <div className="h-16 flex items-center justify-center">
-            <p className="font-mono text-[clamp(0.7rem,3.3vw,1rem)] sm:text-xl md:text-2xl text-graphite animate-slide-up opacity-0 [animation-delay:600ms] [animation-fill-mode:forwards]">
-              <span className="inline-block animate-typing overflow-hidden whitespace-nowrap border-r-4 border-accent pr-1">
+          <div className="flex min-h-14 items-center justify-center sm:h-16">
+            <p className="font-mono text-base leading-relaxed text-graphite animate-slide-up opacity-0 [animation-delay:600ms] [animation-fill-mode:forwards] sm:text-xl md:text-2xl">
+              <span className="sm:hidden">Full Stack Developer<br />&amp; UI/UX Enthusiast</span>
+              <span className="hidden animate-typing overflow-hidden whitespace-nowrap border-r-4 border-accent pr-1 sm:inline-block">
                 Full Stack Developer & UI/UX Enthusiast
               </span>
             </p>
@@ -55,7 +56,7 @@ export default function Hero() {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 animate-fade-in-up opacity-0 [animation-delay:1000ms] [animation-fill-mode:forwards]">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center pt-2 sm:pt-4 animate-fade-in-up opacity-0 [animation-delay:1000ms] [animation-fill-mode:forwards]">
             <MagneticButton
               as="a"
               href="#projects"
@@ -87,7 +88,7 @@ export default function Hero() {
           </div>
 
           {/* Social Links */}
-          <div className="flex gap-6 justify-center pt-8 animate-fade-in opacity-0 [animation-delay:1200ms] [animation-fill-mode:forwards]">
+          <div className="flex gap-6 justify-center pt-4 sm:pt-8 animate-fade-in opacity-0 [animation-delay:1200ms] [animation-fill-mode:forwards]">
             <MagneticButton
               as="a"
               href="https://github.com/Nikhilrana1"

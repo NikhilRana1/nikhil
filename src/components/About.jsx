@@ -78,7 +78,7 @@ export default function About() {
 
         {/* grid-cols-1 is minmax(0,1fr): without it the lone mobile column grows
             to its widest child (the code card) and pushes the text off-screen. */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-8 lg:gap-12">
           {/* Text Content with Staggered Text Reveals */}
           <StaggerChildren
             staggerDelay={0.2}
@@ -107,13 +107,13 @@ export default function About() {
           {/* Identity card, rendered as a source file — every value still comes from
               data.js so it stays true to the resume. */}
           <ScrollReveal direction="right" delay={0.3} className="min-w-0">
-            <div className="flex justify-center">
-              <ParallaxWrapper speed={-0.15}>
+            <div className="flex min-w-0 justify-center">
+              <ParallaxWrapper speed={-0.15} className="w-full min-w-0 max-w-md">
                 <CodeCard
                   fileName="nikhil.config.js"
                   lines={codeLines}
                   statusLeft="Available for opportunities"
-                  statusRight={skillCategories.map((c) => c.label).join(" · ")}
+                  statusRight={`${techCount} technologies`}
                 />
               </ParallaxWrapper>
             </div>
